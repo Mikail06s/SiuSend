@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}История - SiuSend{% endblock %}
+
+{% block content %}
+<div class="history">
+    <h1 class="page-title">История отправок</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Кому</th>
+                        <th>Тема</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for email in emails.items %}
+                    <tr>
+                        <td class="date-cell">{{ email.sent_at.strftime('%d.%m.%Y %H:%M') }}</td>
+                        <td class="email-cell">{{ email.recipient }}</td>
+                        <td class="subject-cell">{{ email.subject[:50] }}</td>
+                        <td>
+                            <span class="status-badge {{ 'status-sent' if email.status == 'sent' else 'status-failed' }}">
+                                {{ 'Отправлено' if email.status == 'sent' else 'Ошибка' }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                {% if emails.has_prev %}
+                    <a href="?page={{ emails.prev_num }}">← Назад</a>
+                {% endif %}
+                <span class="page-info">{{ emails.page }} / {{ emails.pages }}</span>
+                {% if emails.has_next %}
+                    <a href="?page={{ emails.next_num }}">Вперед →</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.history {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.card {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(15px);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.15);
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 0;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history-table th {
+    padding: 16px 20px;
+    text-align: left;
+    background: rgba(0,0,0,0.5);
+    color: #ffd93d;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.history-table td {
+    padding: 14px 20px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.history-table tr:hover {
+    background: rgba(255,107,107,0.1);
+}
+
+.date-cell {
+    color: #cccccc;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+
+.email-cell {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.subject-cell {
+    color: #dddddd;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-sent {
+    background: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.status-failed {
+    background: rgba(239, 68, 68, 0.25);
+    color: #f9acac;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.pagination {
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.3);
+}
+
+.pagination a {
+    background: rgba(255,255,255,0.12);
+    padding: 8px 24px;
+    border-radius: 40px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.pagination a:hover {
+    background: #ff6b6b;
+    border-color: #ff6b6b;
+    transform: scale(1.02);
+}
+
+.page-info {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    background: rgba(0,0,0,0.4);
+    padding: 8px 20px;
+    border-radius: 40px;
+}
+
+@media (max-width: 768px) {
+    .history-table th,
+    .history-table td {
+        padding: 10px 12px;
+        font-size: 0.75rem;
+    }
+
+    .subject-cell {
+        max-width: 120px;
+    }
+
+    .pagination {
+        gap: 10px;
+    }
+
+    .pagination a {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+    }
+}
+</style>
+{% endblock %}

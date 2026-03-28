@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - SiuSend{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>SiuSend</h1>
+        <p class="hero-subtitle">лучшие как Ronaldo</p>
+
+        <div class="hero-features">
+            <div class="hero-feature">
+                <span>Мгновенная отправка</span>
+            </div>
+            <div class="hero-feature">
+                <span>Массовые рассылки</span>
+            </div>
+            <div class="hero-feature">
+                <span>История отправок</span>
+            </div>
+            <div class="hero-feature">
+                <span>Безопасно</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 900px;
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #ff6b6b, #ff8c42, #ffd93d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    opacity: 0.95;
+    font-weight: 500;
+    color: #ffd93d;
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.hero-feature {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s;
+}
+
+.hero-feature:hover {
+    transform: scale(1.05);
+    background: rgba(255,107,107,0.3);
+    border-color: #ff6b6b;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero-features {
+        gap: 12px;
+    }
+
+    .hero-feature {
+        font-size: 0.85rem;
+        padding: 8px 20px;
+    }
+}
+</style>
+{% endblock %}
